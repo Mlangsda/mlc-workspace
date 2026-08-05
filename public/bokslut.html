@@ -134,14 +134,13 @@
   }
 
   .todo-item.dragging {
-    opacity: 0.4;
-    transform: scale(0.98);
-  }
-
-  .todo-item.drag-over {
     border-color: var(--gold);
     background: var(--gold-bg);
+    box-shadow: 0 8px 22px rgba(180,160,60,0.22);
+    transform: scale(1.01);
   }
+
+  body.is-dragging { user-select: none; -webkit-user-select: none; cursor: grabbing; }
 
   .todo-item.completed .todo-text {
     text-decoration: line-through;
@@ -154,9 +153,16 @@
     font-size: 16px;
     flex-shrink: 0;
     user-select: none;
+    -webkit-user-select: none;
+    touch-action: none;
     line-height: 1;
     margin-top: 2px;
+    padding: 2px 2px 2px 0;
+    transition: color 0.15s;
   }
+
+  .todo-item:hover .todo-drag { color: var(--gold); }
+  .todo-drag:active { cursor: grabbing; }
 
   .todo-checkbox {
     width: 22px;
@@ -437,7 +443,6 @@
     todos.forEach((todo, idx) => {
       const li = document.createElement('li');
       li.className = 'todo-item' + (todo.completed ? ' completed' : '');
-      li.draggable = true;
       li.dataset.id = todo.id;
       li.dataset.idx = idx;
 
@@ -460,12 +465,7 @@
 
       li.querySelector('.todo-delete').addEventListener('click', () => deleteTodo(todo.id));
 
-      // Drag
-      li.addEventListener('dragstart', handleDragStart);
-      li.addEventListener('dragover', handleDragOver);
-      li.addEventListener('dragleave', handleDragLeave);
-      li.addEventListener('drop', handleDrop);
-      li.addEventListener('dragend', handleDragEnd);
+      li.querySelector('.todo-drag').addEventListener('pointerdown', e => startDrag(e, li));
 
       todoList.appendChild(li);
     });
@@ -526,48 +526,65 @@
     fetchTodos();
   }
 
-  // --- DRAG AND DROP ---
-  let dragIdx = null;
+  // --- DRA OCH SLÄPP ---
+  // Egen pointer-baserad sortering. HTML5-drag krockar med textfälten i raden
+  // och fungerar inte alls på touch, därför flyttas raden manuellt i DOM:en.
+  let dragEl = null, startOrder = null;
 
-  function handleDragStart(e) {
-    dragIdx = +this.dataset.idx;
-    this.classList.add('dragging');
-    e.dataTransfer.effectAllowed = 'move';
+  function domOrder() {
+    return [...todoList.querySelectorAll('.todo-item')].map(li => +li.dataset.id);
   }
 
-  function handleDragOver(e) {
+  function startDrag(e, li) {
+    if (e.button !== undefined && e.button !== 0) return;
     e.preventDefault();
-    e.dataTransfer.dropEffect = 'move';
-    this.classList.add('drag-over');
+    dragEl = li;
+    startOrder = domOrder();
+    li.classList.add('dragging');
+    document.body.classList.add('is-dragging');
+    window.addEventListener('pointermove', onDragMove);
+    window.addEventListener('pointerup', endDrag);
+    window.addEventListener('pointercancel', endDrag);
   }
 
-  function handleDragLeave() {
-    this.classList.remove('drag-over');
+  function onDragMove(e) {
+    if (!dragEl) return;
+    const others = [...todoList.querySelectorAll('.todo-item:not(.dragging)')];
+    const after = others.find(el => {
+      const box = el.getBoundingClientRect();
+      return e.clientY < box.top + box.height / 2;
+    }) || null;
+    if (after === dragEl) return;
+    if (after) todoList.insertBefore(dragEl, after);
+    else todoList.appendChild(dragEl);
   }
 
-  function handleDrop(e) {
-    e.preventDefault();
-    this.classList.remove('drag-over');
-    const dropIdx = +this.dataset.idx;
-    if (dragIdx === null || dragIdx === dropIdx) return;
-    const moved = todos.splice(dragIdx, 1)[0];
-    todos.splice(dropIdx, 0, moved);
-    const updates = todos.map((t, i) =>
-      fetch(SUPABASE_URL + '/rest/v1/bokslut_todos?id=eq.' + t.id, {
+  function endDrag() {
+    if (!dragEl) return;
+    window.removeEventListener('pointermove', onDragMove);
+    window.removeEventListener('pointerup', endDrag);
+    window.removeEventListener('pointercancel', endDrag);
+    dragEl.classList.remove('dragging');
+    document.body.classList.remove('is-dragging');
+    dragEl = null;
+
+    const order = domOrder();
+    if (order.join() === startOrder.join()) return;
+
+    order.forEach((id, i) => {
+      const todo = todos.find(t => t.id === id);
+      if (todo) todo.sort_order = i + 1;
+    });
+
+    Promise.all(order.map((id, i) =>
+      fetch(SUPABASE_URL + '/rest/v1/bokslut_todos?id=eq.' + id, {
         method: 'PATCH', headers,
-        body: JSON.stringify({ sort_order: i + 1 })
+        body: JSON.stringify({ sort_order: i + 1, updated_at: new Date().toISOString() })
       })
-    );
-    Promise.all(updates).then(() => {
+    )).then(() => {
       showSave('todo-save-status');
       fetchTodos();
     });
-  }
-
-  function handleDragEnd() {
-    this.classList.remove('dragging');
-    document.querySelectorAll('.drag-over').forEach(el => el.classList.remove('drag-over'));
-    dragIdx = null;
   }
 
   // --- SUMMARY ---
