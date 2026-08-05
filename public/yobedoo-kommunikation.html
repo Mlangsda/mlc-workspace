@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yobedoo intern kommunikation · MLC Workspace</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f6f3ec;
+    --paper: #ffffff;
+    --border: #e2dcc8;
+    --text: #1a2a4a;
+    --text-secondary: #6b7180;
+    --muted: #9aa0ad;
+
+    --cyan: #5ec6c6;
+    --cyan-deep: #2b8a8a;
+    --cyan-soft: rgba(94, 198, 198, 0.12);
+
+    --warm: #e8b557;
+    --warm-deep: #b8862b;
+    --warm-soft: rgba(232, 181, 87, 0.14);
+
+    --notes-bg: #fef6df;
+    --notes-line: rgba(232, 181, 87, 0.5);
+    --notes-ink: #6b5510;
+
+    --mail-tint: rgba(94, 198, 198, 0.10);
+    --mail-accent: #2b8a8a;
+    --whatsapp-tint: rgba(91, 201, 168, 0.10);
+    --whatsapp-accent: #2c8a6a;
+    --sms-tint: rgba(184, 134, 43, 0.10);
+    --sms-accent: #8a6420;
+
+    --bradskande: #c0392b;
+    --bradskande-bg: #fbe9e7;
+    --beslut: #2b8a8a;
+    --beslut-bg: #e0f0f0;
+    --fyi: #5a6f87;
+    --fyi-bg: #e8edf3;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 32px 28px 96px;
+  }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 32px;
+    transition: color 0.15s;
+  }
+  .back-link:hover { color: var(--cyan-deep); }
+
+  /* HERO */
+  .hero {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 28px;
+    align-items: center;
+    padding: 12px 0 56px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 56px;
+  }
+  .hero-logo {
+    width: 88px;
+    height: auto;
+  }
+  .hero-text .label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    color: var(--warm-deep);
+    margin-bottom: 10px;
+    font-weight: 600;
+  }
+  .hero-text h1 {
+    font-family: 'Italiana', serif;
+    font-size: clamp(36px, 5vw, 56px);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: 0.5px;
+    margin-bottom: 14px;
+  }
+  .hero-text .tagline {
+    font-size: 15px;
+    color: var(--text-secondary);
+    max-width: 620px;
+  }
+
+  /* SECTION NUMBERING */
+  .section {
+    margin-bottom: 72px;
+  }
+  .section-header {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    gap: 20px;
+    align-items: baseline;
+    margin-bottom: 28px;
+  }
+  .section-num {
+    font-family: 'Italiana', serif;
+    font-size: 42px;
+    color: var(--warm-deep);
+    line-height: 1;
+    font-weight: 400;
+  }
+  .section-title {
+    font-family: 'Italiana', serif;
+    font-size: clamp(26px, 3vw, 34px);
+    font-weight: 400;
+    color: var(--text);
+    line-height: 1.15;
+  }
+
+  /* NOTES AREA */
+  .notes {
+    background: var(--notes-bg);
+    background-image: repeating-linear-gradient(transparent 0, transparent 31px, var(--notes-line) 31px, var(--notes-line) 32px);
+    background-position: 0 14px;
+    border: 1px solid var(--notes-line);
+    border-left: 4px solid var(--warm);
+    border-radius: 4px;
+    padding: 28px 32px 32px;
+    margin-bottom: 64px;
+    box-shadow: 0 6px 24px rgba(184, 134, 43, 0.12), inset 0 0 0 1px rgba(255,255,255,0.4);
+    position: relative;
+  }
+  .notes-badge {
+    position: absolute;
+    top: -14px;
+    left: 24px;
+    background: var(--warm);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 20px;
+    box-shadow: 0 2px 8px rgba(184, 134, 43, 0.3);
+  }
+  .notes-title {
+    font-family: 'Caveat', cursive;
+    font-size: 38px;
+    color: var(--notes-ink);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .notes-body {
+    font-family: 'Caveat', cursive;
+    font-size: 22px;
+    color: var(--notes-ink);
+    line-height: 32px;
+    white-space: pre-wrap;
+    min-height: 192px;
+  }
+
+  /* INTRO PARAGRAPH */
+  .intro-body {
+    font-size: 18px;
+    color: var(--text);
+    line-height: 1.6;
+    max-width: 760px;
+    white-space: pre-wrap;
+  }
+
+  /* CHANNELS GRID */
+  .channels {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .channel {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 28px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    box-shadow: 0 2px 10px rgba(26, 42, 74, 0.04);
+  }
+  .channel-mail { background: linear-gradient(180deg, var(--mail-tint), white 60%); border-top: 3px solid var(--cyan); }
+  .channel-whatsapp { background: linear-gradient(180deg, var(--whatsapp-tint), white 60%); border-top: 3px solid #5bc9a8; }
+  .channel-sms { background: linear-gradient(180deg, var(--sms-tint), white 60%); border-top: 3px solid var(--warm); }
+
+  .channel-icon {
+    font-size: 32px;
+    line-height: 1;
+  }
+  .channel-name {
+    font-family: 'Italiana', serif;
+    font-size: 30px;
+    font-weight: 400;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .channel-mail .channel-name { color: var(--mail-accent); }
+  .channel-whatsapp .channel-name { color: var(--whatsapp-accent); }
+  .channel-sms .channel-name { color: var(--sms-accent); }
+
+  .sub-block + .sub-block { margin-top: 6px; padding-top: 14px; border-top: 1px dashed var(--border); }
+
+  .sub-title {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-weight: 700;
+    color: var(--text-secondary);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .sub-title::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.5;
+  }
+  .sub-block.use .sub-title { color: var(--text); }
+  .sub-block.dont-use .sub-title { color: var(--muted); }
+
+  .sub-body {
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--text);
+    white-space: pre-wrap;
+  }
+  .sub-block.dont-use .sub-body { color: var(--text-secondary); }
+
+  /* TAGS */
+  .tags-intro {
+    font-size: 16px;
+    color: var(--text-secondary);
+    margin-bottom: 24px;
+    max-width: 680px;
+  }
+  .tag-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+  .tag-pill {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px 22px 24px;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .tag-pill:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(26, 42, 74, 0.08);
+  }
+  .tag-label {
+    display: inline-block;
+    font-family: 'SF Mono', 'Menlo', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    padding: 6px 12px;
+    border-radius: 6px;
+    margin-bottom: 14px;
+  }
+  .tag-pill.bradskande .tag-label { background: var(--bradskande-bg); color: var(--bradskande); }
+  .tag-pill.beslut .tag-label { background: var(--beslut-bg); color: var(--beslut); }
+  .tag-pill.fyi .tag-label { background: var(--fyi-bg); color: var(--fyi); }
+
+  .tag-meaning {
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--text);
+    white-space: pre-wrap;
+  }
+
+  /* EXTRAS */
+  .extras-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .extras-item {
+    display: grid;
+    grid-template-columns: 32px 1fr;
+    gap: 16px;
+    align-items: baseline;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .extras-item:last-child { border-bottom: none; }
+  .extras-num {
+    font-family: 'Italiana', serif;
+    font-size: 24px;
+    color: var(--warm-deep);
+    line-height: 1;
+  }
+  .extras-text {
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--text);
+  }
+
+  /* PILOT */
+  .pilot {
+    text-align: center;
+    padding: 44px 24px;
+    background: linear-gradient(135deg, var(--cyan-soft), var(--warm-soft));
+    border-radius: 18px;
+    border: 1px solid var(--border);
+  }
+  .pilot-title {
+    font-family: 'Italiana', serif;
+    font-size: 32px;
+    margin-bottom: 12px;
+    color: var(--cyan-deep);
+  }
+  .pilot-body {
+    font-size: 16px;
+    color: var(--text);
+    max-width: 540px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  /* EDITABLE */
+  [contenteditable] {
+    outline: none;
+    border-radius: 6px;
+    transition: background 0.15s, box-shadow 0.15s;
+    cursor: text;
+  }
+  [contenteditable]:hover {
+    background: rgba(94, 198, 198, 0.08);
+  }
+  [contenteditable]:focus {
+    background: #fff;
+    box-shadow: 0 0 0 2px var(--cyan);
+  }
+  .notes [contenteditable]:hover { background: rgba(232, 181, 87, 0.15); }
+  .notes [contenteditable]:focus { background: rgba(255,255,255,0.7); box-shadow: 0 0 0 2px var(--warm); }
+
+  .edit-hint {
+    display: inline-block;
+    font-size: 11px;
+    color: var(--muted);
+    font-style: italic;
+    margin-left: 8px;
+    opacity: 0.7;
+    font-family: 'SF Pro Display', sans-serif;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  /* SAVE INDICATOR */
+  .save-indicator {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: var(--cyan-deep);
+    color: white;
+    padding: 10px 18px;
+    border-radius: 24px;
+    font-size: 13px;
+    font-weight: 600;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: all 0.25s;
+    box-shadow: 0 4px 14px rgba(43, 138, 138, 0.3);
+    pointer-events: none;
+    z-index: 100;
+  }
+  .save-indicator.show { opacity: 1; transform: translateY(0); }
+  .save-indicator.error { background: var(--bradskande); box-shadow: 0 4px 14px rgba(192, 57, 43, 0.3); }
+
+  .loading {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--text-secondary);
+    font-size: 14px;
+  }
+
+  footer {
+    text-align: center;
+    margin-top: 72px;
+    padding-top: 28px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 780px) {
+    .page { padding: 24px 18px 64px; }
+    .hero { grid-template-columns: 1fr; gap: 16px; text-align: center; padding-bottom: 36px; margin-bottom: 36px; }
+    .hero-logo { margin: 0 auto; }
+    .channels, .tag-grid { grid-template-columns: 1fr; }
+    .section-header { grid-template-columns: 1fr; gap: 4px; }
+    .section-num { font-size: 32px; }
+    .notes { padding: 22px 20px 26px; }
+    .notes-title { font-size: 30px; }
+    .notes-body { font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <a class="back-link" href="/">&larr; MLC Workspace</a>
+
+  <div class="hero">
+    <img class="hero-logo" src="/yobedoo-logo.png" alt="Yobedoo">
+    <div class="hero-text">
+      <div class="label">Förslag · Intern kommunikation</div>
+      <h1>Rätt sak, rätt kanal.</h1>
+      <p class="tagline">Mejl för det viktiga. WhatsApp för det sociala. SMS bara när det brinner. Allt på sidan är redigerbart — klicka på text för att ändra.</p>
+    </div>
+  </div>
+
+  <div id="content">
+    <div class="loading">Laddar…</div>
+  </div>
+
+  <footer>
+    MLC Nest AB &middot; Förslag till Yobedoos delägare och team
+  </footer>
+
+</div>
+
+<div class="save-indicator" id="saveIndicator">Sparat</div>
+
+<script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.46.1';
+
+const SUPABASE_URL = 'https://dxixbtxywsvshthtiwgo.supabase.co';
+const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImR4aXhidHh5d3N2c2h0aHRpd2dvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzI2NjE1MzgsImV4cCI6MjA4ODIzNzUzOH0.87q-gad0BtcRcYHKpsKNqoJ8wTo-8jLPUizGomLboB4';
+const supabase = createClient(SUPABASE_URL, SUPABASE_ANON);
+
+const contentEl = document.getElementById('content');
+const saveIndicator = document.getElementById('saveIndicator');
+
+function escapeHtml(s) {
+  return String(s || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+}
+
+function ed(b, field, extra = '') {
+  return `<span class="${extra}" contenteditable="plaintext-only" data-id="${b.id}" data-field="${field}">${escapeHtml(b[field] || '')}</span>`;
+}
+
+function showSaved(error) {
+  saveIndicator.textContent = error ? 'Kunde inte spara' : 'Sparat';
+  saveIndicator.classList.toggle('error', !!error);
+  saveIndicator.classList.add('show');
+  setTimeout(() => saveIndicator.classList.remove('show'), 1500);
+}
+
+async function loadAll() {
+  const { data, error } = await supabase
+    .from('yobedoo_communication_blocks')
+    .select('*')
+    .order('sort_order');
+
+  if (error) {
+    contentEl.innerHTML = `<div class="loading">Kunde inte ladda: ${escapeHtml(error.message)}</div>`;
+    return;
+  }
+
+  const byKey = Object.fromEntries(data.map(b => [b.block_key, b]));
+  render(byKey);
+}
+
+function extrasList(body) {
+  const items = String(body || '').split('\n').filter(s => s.trim());
+  return items.map((line, i) => `
+    <div class="extras-item">
+      <div class="extras-num">${String(i + 1).padStart(2, '0')}</div>
+      <div class="extras-text">${escapeHtml(line)}</div>
+    </div>
+  `).join('');
+}
+
+function render(b) {
+  const tn = b.top_notes, intro = b.intro;
+  const mf = b.mail_for, ma = b.mail_against;
+  const wf = b.whatsapp_for, wa = b.whatsapp_against;
+  const sf = b.sms_for, sa = b.sms_against;
+  const ti = b.tags_intro, tb = b.tag_bradskande, tbe = b.tag_beslut, tfyi = b.tag_fyi;
+  const ex = b.extras, p = b.pilot;
+
+  contentEl.innerHTML = `
+    <div class="notes">
+      <div class="notes-badge">Min anteckning</div>
+      <div class="notes-title" contenteditable="plaintext-only" data-id="${tn.id}" data-field="title">${escapeHtml(tn.title)}</div>
+      <div class="notes-body" contenteditable="plaintext-only" data-id="${tn.id}" data-field="body">${escapeHtml(tn.body)}</div>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <div class="section-num">01</div>
+        <h2 class="section-title" contenteditable="plaintext-only" data-id="${intro.id}" data-field="title">${escapeHtml(intro.title)}</h2>
+      </div>
+      <p class="intro-body" contenteditable="plaintext-only" data-id="${intro.id}" data-field="body">${escapeHtml(intro.body)}</p>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <div class="section-num">02</div>
+        <h2 class="section-title">Tre kanaler, tre uppdrag</h2>
+      </div>
+      <div class="channels">
+        <div class="channel channel-mail">
+          <div class="channel-icon">✉</div>
+          <h3 class="channel-name">Mejl</h3>
+          <div class="sub-block use">
+            <div class="sub-title" contenteditable="plaintext-only" data-id="${mf.id}" data-field="title">${escapeHtml(mf.title)}</div>
+            <div class="sub-body" contenteditable="plaintext-only" data-id="${mf.id}" data-field="body">${escapeHtml(mf.body)}</div>
+          </div>
+          <div class="sub-block dont-use">
+            <div class="sub-title" contenteditable="plaintext-only" data-id="${ma.id}" data-field="title">${escapeHtml(ma.title)}</div>
+            <div class="sub-body" contenteditable="plaintext-only" data-id="${ma.id}" data-field="body">${escapeHtml(ma.body)}</div>
+          </div>
+        </div>
+
+        <div class="channel channel-whatsapp">
+          <div class="channel-icon">💬</div>
+          <h3 class="channel-name">WhatsApp</h3>
+          <div class="sub-block use">
+            <div class="sub-title" contenteditable="plaintext-only" data-id="${wf.id}" data-field="title">${escapeHtml(wf.title)}</div>
+            <div class="sub-body" contenteditable="plaintext-only" data-id="${wf.id}" data-field="body">${escapeHtml(wf.body)}</div>
+          </div>
+          <div class="sub-block dont-use">
+            <div class="sub-title" contenteditable="plaintext-only" data-id="${wa.id}" data-field="title">${escapeHtml(wa.title)}</div>
+            <div class="sub-body" contenteditable="plaintext-only" data-id="${wa.id}" data-field="body">${escapeHtml(wa.body)}</div>
+          </div>
+        </div>
+
+        <div class="channel channel-sms">
+          <div class="channel-icon">📱</div>
+          <h3 class="channel-name">SMS &amp; samtal</h3>
+          <div class="sub-block use">
+            <div class="sub-title" contenteditable="plaintext-only" data-id="${sf.id}" data-field="title">${escapeHtml(sf.title)}</div>
+            <div class="sub-body" contenteditable="plaintext-only" data-id="${sf.id}" data-field="body">${escapeHtml(sf.body)}</div>
+          </div>
+          <div class="sub-block dont-use">
+            <div class="sub-title" contenteditable="plaintext-only" data-id="${sa.id}" data-field="title">${escapeHtml(sa.title)}</div>
+            <div class="sub-body" contenteditable="plaintext-only" data-id="${sa.id}" data-field="body">${escapeHtml(sa.body)}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <div class="section-num">03</div>
+        <h2 class="section-title" contenteditable="plaintext-only" data-id="${ti.id}" data-field="title">${escapeHtml(ti.title)}</h2>
+      </div>
+      <div class="tag-grid">
+        <div class="tag-pill bradskande">
+          <div class="tag-label" contenteditable="plaintext-only" data-id="${tb.id}" data-field="title">${escapeHtml(tb.title)}</div>
+          <div class="tag-meaning" contenteditable="plaintext-only" data-id="${tb.id}" data-field="body">${escapeHtml(tb.body)}</div>
+        </div>
+        <div class="tag-pill beslut">
+          <div class="tag-label" contenteditable="plaintext-only" data-id="${tbe.id}" data-field="title">${escapeHtml(tbe.title)}</div>
+          <div class="tag-meaning" contenteditable="plaintext-only" data-id="${tbe.id}" data-field="body">${escapeHtml(tbe.body)}</div>
+        </div>
+        <div class="tag-pill fyi">
+          <div class="tag-label" contenteditable="plaintext-only" data-id="${tfyi.id}" data-field="title">${escapeHtml(tfyi.title)}</div>
+          <div class="tag-meaning" contenteditable="plaintext-only" data-id="${tfyi.id}" data-field="body">${escapeHtml(tfyi.body)}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <div class="section-num">04</div>
+        <h2 class="section-title" contenteditable="plaintext-only" data-id="${ex.id}" data-field="title">${escapeHtml(ex.title)}</h2>
+      </div>
+      <div class="extras-list" contenteditable="plaintext-only" data-id="${ex.id}" data-field="body" style="white-space:pre-wrap;font-size:16px;line-height:1.8;">${escapeHtml(ex.body)}</div>
+    </div>
+
+    <div class="pilot">
+      <div class="pilot-title" contenteditable="plaintext-only" data-id="${p.id}" data-field="title">${escapeHtml(p.title)}</div>
+      <div class="pilot-body" contenteditable="plaintext-only" data-id="${p.id}" data-field="body">${escapeHtml(p.body)}</div>
+    </div>
+  `;
+
+  attachHandlers();
+}
+
+const originalValues = new Map();
+
+function attachHandlers() {
+  contentEl.querySelectorAll('[contenteditable]').forEach(el => {
+    const key = el.dataset.id + ':' + el.dataset.field;
+
+    el.addEventListener('focus', () => {
+      originalValues.set(key, el.innerText);
+    });
+
+    el.addEventListener('blur', async () => {
+      const newValue = el.innerText;
+      const oldValue = originalValues.get(key);
+      if (newValue === oldValue) return;
+
+      const update = { [el.dataset.field]: newValue, updated_at: new Date().toISOString() };
+      const { error } = await supabase
+        .from('yobedoo_communication_blocks')
+        .update(update)
+        .eq('id', el.dataset.id);
+
+      showSaved(error);
+    });
+
+    el.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        el.innerText = originalValues.get(key) ?? '';
+        el.blur();
+      }
+    });
+  });
+}
+
+loadAll();
+</script>
+
+</body>
+</html>

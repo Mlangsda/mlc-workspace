@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yobedoo Marknadsplan 2026–2028 · MLC Workspace</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Italiana&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f4f9fa;
+    --card: #ffffff;
+    --border: #d6e7e7;
+    --text: #1a2a4a;
+    --text-secondary: #5a6f87;
+    --accent: #5ec6c6;
+    --accent-deep: #2b8a8a;
+    --accent-soft: rgba(94, 198, 198, 0.15);
+    --night: #1a2a4a;
+    --night-soft: rgba(26, 42, 74, 0.08);
+
+    --year-2026: #5ec6c6;
+    --year-2026-bg: rgba(94, 198, 198, 0.12);
+    --year-2027: #4a8aa6;
+    --year-2027-bg: rgba(74, 138, 166, 0.12);
+    --year-2028: #2b4a7a;
+    --year-2028-bg: rgba(43, 74, 122, 0.10);
+
+    --good: #5cb87a;
+    --good-bg: #e0efe5;
+    --warn: #d99656;
+    --warn-bg: #f7ead8;
+    --new: #b85c8e;
+    --new-bg: #f7e0eb;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 32px 20px 80px;
+  }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 24px;
+    transition: color 0.15s;
+  }
+  .back-link:hover { color: var(--accent-deep); }
+
+  /* HEADER */
+  header {
+    text-align: center;
+    margin-bottom: 48px;
+    padding: 44px 24px 36px;
+    background: linear-gradient(135deg, rgba(94,198,198,0.10), rgba(26,42,74,0.06));
+    border-radius: 20px;
+    border: 1px solid var(--border);
+  }
+  .header-logo {
+    width: 96px;
+    height: auto;
+    aspect-ratio: auto;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto 18px;
+  }
+  header .label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    color: var(--text-secondary);
+    margin-bottom: 10px;
+  }
+  header h1 {
+    font-family: 'Italiana', serif;
+    font-size: 60px;
+    font-weight: 400;
+    letter-spacing: 1px;
+    line-height: 1.05;
+    margin-bottom: 12px;
+  }
+  header .tagline {
+    font-size: 16px;
+    color: var(--text-secondary);
+    max-width: 680px;
+    margin: 0 auto;
+  }
+  header .meta {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-top: 22px;
+    letter-spacing: 0.5px;
+  }
+
+  /* INTRO */
+  .intro {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px 32px;
+    margin-bottom: 40px;
+    font-size: 15px;
+  }
+  .intro p { margin-bottom: 12px; }
+  .intro p:last-child { margin-bottom: 0; }
+  .intro strong { color: var(--text); }
+  .intro .lead {
+    font-size: 17px;
+    color: var(--accent-deep);
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+  .summary-bullets {
+    list-style: none;
+    padding: 0;
+    margin-top: 10px;
+  }
+  .summary-bullets li {
+    padding: 10px 0 10px 28px;
+    position: relative;
+    border-top: 1px solid var(--border);
+    font-size: 14.5px;
+  }
+  .summary-bullets li:first-child { border-top: 0; }
+  .summary-bullets li::before {
+    content: "→";
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  /* SECTIONS */
+  .section { margin-bottom: 52px; }
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--accent-soft);
+  }
+  .section-header h2 {
+    font-family: 'Italiana', serif;
+    font-size: 34px;
+    font-weight: 400;
+    letter-spacing: 1px;
+  }
+  .section-header .num {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    color: var(--text-secondary);
+  }
+
+  .section p {
+    font-size: 15px;
+    margin-bottom: 14px;
+  }
+  .section p:last-child { margin-bottom: 0; }
+  .section strong { color: var(--text); }
+
+  /* ICP-CARDS */
+  .icp-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+    margin-top: 18px;
+  }
+  .icp-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px 22px;
+    box-shadow: 0 1px 6px rgba(26,42,74,0.04);
+  }
+  .icp-card .pill {
+    display: inline-block;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    background: var(--accent-soft);
+    color: var(--accent-deep);
+  }
+  .icp-card h3 {
+    font-family: 'Italiana', serif;
+    font-size: 22px;
+    font-weight: 400;
+    margin-bottom: 8px;
+    color: var(--text);
+  }
+  .icp-card p {
+    font-size: 13.5px;
+    color: var(--text);
+    line-height: 1.55;
+    margin-bottom: 0;
+  }
+
+  /* TABLES */
+  .table-wrap {
+    overflow-x: auto;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-top: 14px;
+    box-shadow: 0 1px 6px rgba(26,42,74,0.04);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  thead th {
+    background: var(--accent-soft);
+    color: var(--accent-deep);
+    font-weight: 700;
+    text-align: left;
+    padding: 12px 14px;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: 1px solid var(--border);
+  }
+  tbody td {
+    padding: 12px 14px;
+    border-top: 1px solid var(--border);
+    vertical-align: top;
+  }
+  tbody tr:hover { background: rgba(94,198,198,0.04); }
+
+  .tag {
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .tag-new { background: var(--new-bg); color: var(--new); }
+  .tag-scale { background: var(--good-bg); color: var(--good); }
+  .tag-keep { background: var(--accent-soft); color: var(--accent-deep); }
+
+  /* YEAR BADGES (Aktiviteter) */
+  .year-badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 14px;
+    margin-left: 12px;
+    vertical-align: middle;
+  }
+  .badge-2026 { background: var(--year-2026-bg); color: var(--accent-deep); }
+  .badge-2027 { background: var(--year-2027-bg); color: var(--year-2027); }
+  .badge-2028 { background: var(--year-2028-bg); color: var(--year-2028); }
+
+  /* CALLOUTS (Marknadschef / CFO) */
+  .callout {
+    margin-top: 16px;
+    padding: 14px 18px;
+    background: var(--night-soft);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 10px 10px 0;
+    font-size: 13.5px;
+    font-style: italic;
+    color: var(--text);
+  }
+  .callout strong {
+    font-style: normal;
+    color: var(--accent-deep);
+    font-weight: 700;
+    letter-spacing: 0.3px;
+  }
+
+  /* RISK GRID */
+  .risk-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px;
+    margin-top: 16px;
+  }
+  .risk-card {
+    background: var(--warn-bg);
+    border: 1px solid var(--warn);
+    border-radius: 12px;
+    padding: 18px 20px;
+  }
+  .risk-card h4 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--warn);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .risk-card p {
+    font-size: 13.5px;
+    color: var(--text);
+    margin: 0;
+  }
+
+  .donts {
+    background: var(--card);
+    border: 1px dashed var(--warn);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-top: 20px;
+  }
+  .donts h4 {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--warn);
+    margin-bottom: 10px;
+  }
+  .donts ul { list-style: none; padding: 0; margin: 0; }
+  .donts li {
+    padding: 5px 0 5px 22px;
+    position: relative;
+    font-size: 14px;
+  }
+  .donts li::before {
+    content: "✕";
+    position: absolute;
+    left: 0;
+    color: var(--warn);
+    font-weight: 700;
+  }
+
+  /* NEXT STEPS */
+  .next-list {
+    list-style: none;
+    padding: 0;
+    margin-top: 16px;
+    counter-reset: nextcount;
+  }
+  .next-list li {
+    counter-increment: nextcount;
+    padding: 14px 16px 14px 56px;
+    position: relative;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 10px;
+    font-size: 14px;
+  }
+  .next-list li::before {
+    content: counter(nextcount);
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 30px;
+    height: 30px;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 13px;
+  }
+  .next-list .when {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    background: var(--night-soft);
+    color: var(--night);
+    padding: 2px 8px;
+    border-radius: 8px;
+    margin-right: 8px;
+    letter-spacing: 0.5px;
+  }
+  .next-list .owner {
+    display: inline-block;
+    font-size: 11.5px;
+    color: var(--text-secondary);
+    margin-left: 6px;
+    font-style: italic;
+  }
+
+  /* SOURCE */
+  .source {
+    margin-top: 40px;
+    padding: 20px 24px;
+    background: rgba(255,255,255,0.6);
+    border: 1px dashed var(--border);
+    border-radius: 12px;
+    font-size: 13px;
+    color: var(--text-secondary);
+  }
+  .source strong { color: var(--text); }
+
+  footer {
+    text-align: center;
+    padding: 32px 20px 8px;
+    color: var(--text-secondary);
+    font-size: 12px;
+  }
+
+  @media (max-width: 700px) {
+    header h1 { font-size: 40px; }
+    .section-header h2 { font-size: 26px; }
+    .intro { padding: 22px 20px; }
+    thead th, tbody td { padding: 10px; font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <header>
+    <img class="header-logo" src="/yobedoo-logo.png" alt="Yobedoo">
+    <div class="label">Marknadsplan</div>
+    <h1>Yobedoo 2026–2028</h1>
+    <p class="tagline">Smal och relationsdriven 2026. Pull och digital räckvidd 2027. Bredd och eget event 2028.</p>
+    <div class="meta">Förslag av Marzena Langsdale · Stöttat av MLC AI-Teamet (Marknadschef + CFO) · 20 maj 2026</div>
+  </header>
+
+  <!-- INTRO / SAMMANFATTNING -->
+  <div class="intro">
+    <p class="lead">En marknadsplan som matchar verkligheten: ingen kassa, 2–15 timmar per grundare och vecka, och ett mål att gå från 2,3 till 24,7 MSEK på två år.</p>
+    <p>Den här planen utgår från Yobedoos egna målsiffror (workshop 8 maj 2026) och bygger den smalaste väg som ändå tar oss dit. Inga ads 2026. Ingen extern PR 2026. Inget eget event 2026. Allt det kommer, men inte förrän vi har case, ICP och faktisk intäkt nog att tåla det.</p>
+    <ul class="summary-bullets">
+      <li><strong>2026 kostar 0 kr i kontanter.</strong> Allt görs med tid och gratis-verktyg (gratis LinkedIn, gratis Zoom, gratis nyhetsbrevsplattform). Inga abonnemang.</li>
+      <li><strong>2027 och 2028: procent av FAKTISK fakturerad intäkt</strong> (rullande 12-mån), inte mål. Avsätts ur varje uppdragsfaktura. Sjunker automatiskt om vi missar mål.</li>
+      <li><strong>Mätbara KPI:er:</strong> 60 kvalificerade möten år 1, 180 år 2, 300 år 3. Konverterar till 6 / 12 / 17 nya uppdrag.</li>
+    </ul>
+  </div>
+
+  <!-- SECTION 1: STRATEGI OCH ICP -->
+  <section class="section">
+    <div class="section-header">
+      <span class="num">Sektion 1</span>
+      <h2>Strategisk vinkel och ICP</h2>
+    </div>
+
+    <p>Marknadsplanen har <strong>en enda raison d'être</strong>: att konvertera grundarnas befintliga förtroendekapital till återkommande intäkter utan att bränna kassa eller tid bolaget inte har. Tre faser:</p>
+
+    <p><strong>2026 är ett bevisår.</strong> Vi paketerar 2–3 erbjudanden, kör dem på befintligt nätverk, och dokumenterar varje case. Push-marknadsföring genom relationer, LinkedIn och kvartalswebinarier. Inga ads.</p>
+
+    <p><strong>2027 går vi från push till pull.</strong> Köpare hittar oss via AI-sök, SEO och betald LinkedIn. Det är nu vi investerar i det digitala fundamentet som ska bära oss 2028 och framåt.</p>
+
+    <p><strong>2028 lägger vi på bredd.</strong> AdWords, native, eget event (Yobedoo Forum). Bara när vi har CAC-data och kassaflöde nog att tåla experiment.</p>
+
+    <div class="callout"><strong>Marknadschefens kommentar:</strong> Anledningen att vi inte startar med ads 2026 är inte att det är dåligt, utan att vi saknar både ICP-data och konverterande copy att stoppa in i annonserna. Annonser utan paketering är pengar i brunnen.</div>
+
+    <h3 style="margin-top: 28px; font-family: 'Italiana', serif; font-size: 24px; font-weight: 400; color: var(--text);">Tre ICP-segment</h3>
+
+    <div class="icp-grid">
+      <div class="icp-card">
+        <span class="pill">Segment 1</span>
+        <h3>Mid-cap i förändring</h3>
+        <p>150–2000 anställda. Industri/tech-bolag som behöver erfarna interimchefer och strategi. Lars och Patriks nätverkterritorium. Snittuppdrag stort. Finansierar resten.</p>
+      </div>
+      <div class="icp-card">
+        <span class="pill">Segment 2</span>
+        <h3>Scaleups med ledningsutmaning</h3>
+        <p>30–200 anställda. Behöver strategi, varumärke, ledarutveckling. Marzena, Arverud, Anna-Karins område. Experimentlabb för Ventures-spåret.</p>
+      </div>
+      <div class="icp-card">
+        <span class="pill">Segment 3</span>
+        <h3>Ägarledda i generationsskifte</h3>
+        <p>Bolag inför exit eller övergång. Endertorp och Arverud. Hög lojalitet, lång cykel, hög margin. Kvalificerar för exitnära paket.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: AKTIVITETER 2026 -->
+  <section class="section">
+    <div class="section-header">
+      <span class="num">Sektion 2</span>
+      <h2>Aktiviteter 2026 <span class="year-badge badge-2026">Smalt</span></h2>
+    </div>
+
+    <p>Sex aktiviteter, sex ägare. Alla bygger pull-tillgångar för 2027. Totalt cirka 35 timmar per vecka över 7 grundare. Endertorp bidrar minst (2 h/vecka), Arverud och Lars mest.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Kanal</th>
+            <th>Vem äger</th>
+            <th>Tid/vecka</th>
+            <th>Mål 2026</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>LinkedIn organic (alla 7)</td>
+            <td>Marzena (samordnar)</td>
+            <td>7 × 30 min</td>
+            <td>1 post per grundare per vecka</td>
+          </tr>
+          <tr>
+            <td>Personliga möten</td>
+            <td>Lars + Arverud</td>
+            <td>8 h</td>
+            <td>60 möten på året (5 per månad)</td>
+          </tr>
+          <tr>
+            <td>Webinar (kvartalsvis)</td>
+            <td>Anna-Karin</td>
+            <td>4 h per kvartal</td>
+            <td>4 stycken, 50+ deltagare per gång</td>
+          </tr>
+          <tr>
+            <td>Case studies / referenscase</td>
+            <td>Marzena</td>
+            <td>2 h per månad</td>
+            <td>3 publicerade case</td>
+          </tr>
+          <tr>
+            <td>Nyhetsbrev månadsvis</td>
+            <td>Roterande</td>
+            <td>3 h per månad</td>
+            <td>500 prenumeranter EOY</td>
+          </tr>
+          <tr>
+            <td>Strukturerad rådgivning + referens från befintligt uppdrag</td>
+            <td>Uppdragsägare</td>
+            <td>Ingår i uppdrag</td>
+            <td>NPS + skriftligt citat</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout"><strong>CFO-kommentar:</strong> Tidsbudgeten ligger inom ramen (snitt 5 h × 7 grundare = 35 h). Notera att Endertorp har 2 h totalt och bidrar bara med LinkedIn och ett kvartalsmöte. Det är realistiskt, inte snålt.</div>
+  </section>
+
+  <!-- SECTION 3: AKTIVITETER 2027 -->
+  <section class="section">
+    <div class="section-header">
+      <span class="num">Sektion 3</span>
+      <h2>Aktiviteter 2027 <span class="year-badge badge-2027">Skala</span></h2>
+    </div>
+
+    <p>2027 är året vi går från "vi finns" till "vi hittas". AI-sök-optimering är inte hype. Om Yobedoos namn och paket inte syns i ChatGPT- och Perplexity-svar 2027 är vi osynliga för en växande andel köpare. Allt nedan aktiveras stegvis när faktiska intäkter trillar in, inte i januari.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Kanal</th>
+            <th>Status</th>
+            <th>Investering (vid full intäkt 11,2 MSEK)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>LinkedIn organic</td><td><span class="tag tag-scale">Skalas</span></td><td>Tid (0 kr)</td></tr>
+          <tr><td>SEO och AI-sök-optimering (LLM SEO)</td><td><span class="tag tag-new">Ny, prioritet 1</span></td><td>~80 kSEK uppstart, sen 10 kSEK per kvartal</td></tr>
+          <tr><td>Webinar (skalas till månadsvis)</td><td><span class="tag tag-scale">Skalas</span></td><td>~15 kSEK Zoom Pro + promo</td></tr>
+          <tr><td>Personliga möten</td><td><span class="tag tag-keep">Behålls</span></td><td>Tid (0 kr)</td></tr>
+          <tr><td>Case studies (enkel video, egen produktion)</td><td><span class="tag tag-scale">Skalas</span></td><td>~25 kSEK</td></tr>
+          <tr><td>LinkedIn Ads (small-scale, riktade till ICP)</td><td><span class="tag tag-new">Pilot, halvår</span></td><td>~80 kSEK</td></tr>
+          <tr><td>Nyhetsbrev (varannan vecka)</td><td><span class="tag tag-scale">Skalas</span></td><td>Ingår (~10 kSEK om vi går från gratis till Pro-tier)</td></tr>
+          <tr><td>Native pilot</td><td><span class="tag tag-keep">Skjuts till 2028</span></td><td>0 kSEK 2027</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout"><strong>CFO-kommentar:</strong> Total ~220 kSEK om mål nås, men varje rad kan skalas ner eller pausas inom 30 dagar om intäkter sviktar. Inga 12-månadersavtal med uppsägningstid.</div>
+  </section>
+
+  <!-- SECTION 4: AKTIVITETER 2028 -->
+  <section class="section">
+    <div class="section-header">
+      <span class="num">Sektion 4</span>
+      <h2>Aktiviteter 2028 <span class="year-badge badge-2028">Bredd</span></h2>
+    </div>
+
+    <p>2028 trappar vi upp endast om 2027 levererat. Total budgetram ~740 kSEK (3 % av faktisk intäkt om 24,7 MSEK nås). Eget event finansieras separat ur Ventures-intäkten om den landar.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Kanal</th>
+            <th>Status</th>
+            <th>Investering (vid full intäkt 24,7 MSEK)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Allt från 2027</td><td><span class="tag tag-keep">Fortsätter</span></td><td>~250 kSEK</td></tr>
+          <tr><td>Google AdWords (sök, riktade kampanjer mot ICP)</td><td><span class="tag tag-new">Ny</span></td><td>~180 kSEK på året</td></tr>
+          <tr><td>LinkedIn Ads (skalas om pilot funkat)</td><td><span class="tag tag-scale">Skala eller skrota</span></td><td>~120 kSEK eller 0</td></tr>
+          <tr><td>Native pilot (Dagens Industri eller Breakit, ett kvartal)</td><td><span class="tag tag-new">Ny pilot</span></td><td>~100 kSEK</td></tr>
+          <tr><td>Podcast eller branschsamarbete</td><td><span class="tag tag-new">Ny</span></td><td>~50 kSEK</td></tr>
+          <tr><td>PR / redaktionell synlighet (frilans-PR-kontakt, ej heltid)</td><td><span class="tag tag-new">Ny</span></td><td>~40 kSEK</td></tr>
+          <tr><td>Eget event "Yobedoo Forum"</td><td><span class="tag tag-new">Separat finansiering</span></td><td>Ur Ventures-intäkt om den landar, ej ur marknadsbudget</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout"><strong>Marknadschefens kommentar:</strong> Eget event är inte fluff, det är säljkanal. Men 2028 håller vi det utanför marknadsbudgeten och finansierar ur Ventures-intäkten när den faktiskt kommer in. Då slipper vi tvinga in det i en budgetram som inte tål det.</div>
+  </section>
+
+  <!-- SECTION 5: BUDGET -->
+  <section class="section">
+    <div class="section-header">
+      <span class="num">Sektion 5</span>
+      <h2>Budget 2026–2028</h2>
+    </div>
+
+    <p><strong>Princip:</strong> Marknadsbudget = procent av <em>faktisk fakturerad intäkt</em> (rullande 12-mån), inte mål. Avsätts ur varje uppdragsfaktura. 2026 kostar 0 kr eftersom kassa saknas, allt görs med tid och gratis-verktyg. 2027 och 2028 trappar upp endast i takt med att intäkterna faktiskt kommer in.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>År</th>
+            <th>Intäktsmål (E&amp;M + Ventures)</th>
+            <th>Marknadsbudget</th>
+            <th>% av faktisk intäkt</th>
+            <th>Trigger / villkor</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>2026</strong></td>
+            <td>2,0 + 0,3 = <strong>2,3 MSEK</strong></td>
+            <td><strong>0 kr</strong></td>
+            <td>0 %</td>
+            <td>Bara tid och gratis-verktyg. Ingen kassa, inga abonnemang.</td>
+          </tr>
+          <tr>
+            <td><strong>2027</strong></td>
+            <td>6,2 + 5,0 = <strong>11,2 MSEK</strong></td>
+            <td>~220 kSEK (om mål nås)</td>
+            <td>2 %</td>
+            <td>Aktiveras efter att rullande 12-mån-intäkt passerat 4 MSEK. Avsätts som 2 % av varje uppdragsfaktura.</td>
+          </tr>
+          <tr>
+            <td><strong>2028</strong></td>
+            <td>9,7 + 15,0 = <strong>24,7 MSEK</strong></td>
+            <td>~740 kSEK (om mål nås)</td>
+            <td>3 %</td>
+            <td>Aktiveras efter att rullande 12-mån-intäkt passerat 10 MSEK. 3 % av varje uppdragsfaktura. Eget event finansieras separat ur Ventures-intäkten om den landar.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="margin-top: 28px; font-family: 'Italiana', serif; font-size: 22px; font-weight: 400;">Hur 2026 kan vara 0 kr</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Aktivitet</th><th>Hur den blir gratis</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>LinkedIn organic</td><td>Grundarnas befintliga gratis-konton, ingen Premium.</td></tr>
+          <tr><td>Webinar</td><td>Gratis Zoom 40 min, eller en delägare med Pro-konto sponsrar genom sitt företag.</td></tr>
+          <tr><td>Nyhetsbrev</td><td>MailerLite eller Substack gratis-tier (upp till 1 000 prenumeranter).</td></tr>
+          <tr><td>Case studies</td><td>Egna texter, mobilfoton, befintliga citat från kunder.</td></tr>
+          <tr><td>Personliga möten</td><td>Tid + kaffe ur egen ficka, redovisas inte i Yobedoo.</td></tr>
+          <tr><td>Referenscitat</td><td>Fråga befintlig uppdragsgivare, kostar 0 kr.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout"><strong>CFO-kommentar:</strong> Det finns ingen kassa att budgetera ur 2026, alltså budgeterar vi 0 och accepterar att marknadsföringen finansieras av grundarnas tid. När första uppdragsfakturan landar 2027 avsätts 2 % automatiskt. Om intäkterna uteblir uteblir budgeten. Ingen risk för överuttag.</div>
+  </section>
+
+  <!-- SECTION 6: KPI -->
+  <section class="section">
+    <div class="section-header">
+      <span class="num">Sektion 6</span>
+      <h2>KPI:er och uppföljning</h2>
+    </div>
+
+    <p>Fem KPI:er. Inte fler. Mätfrekvens månadsvis för marknadsföringsdrivna, kvartalsvis för affärsdrivna. Varje KPI har en ägare.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>KPI</th>
+            <th>2026</th>
+            <th>2027</th>
+            <th>2028</th>
+            <th>Frekvens</th>
+            <th>Ägare</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Kvalificerade möten (SQL)</td><td>60</td><td>180</td><td>300</td><td>Månad</td><td>Säljansvarig</td></tr>
+          <tr><td>Nya uppdrag tecknade</td><td>6</td><td>12</td><td>17</td><td>Kvartal</td><td>VD</td></tr>
+          <tr><td>CAC (marknadsbudget / nya uppdrag)</td><td>0 kr</td><td>~18 kSEK</td><td>~44 kSEK</td><td>Kvartal</td><td>CFO</td></tr>
+          <tr><td>LinkedIn-räckvidd (samlat, 7 grundare)</td><td>250k</td><td>750k</td><td>1,5M</td><td>Månad</td><td>Marzena</td></tr>
+          <tr><td>Nyhetsbrevs-prenumeranter</td><td>500</td><td>2 000</td><td>5 000</td><td>Månad</td><td>Roterande</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout"><strong>CFO-kommentar:</strong> CAC 2028 är ~44 kSEK per uppdrag. Snittuppdragsstorlek måste då vara över 300 kSEK för att marknadsfunktionen ska vara investeringsbar. Det stämmer med ICP-segment 1 och 3. CAC 2026 är 0 kr eftersom inga kontanter avsatts, men "tid-CAC" är cirka 5–7 h grundartid per nytt uppdrag.</div>
+  </section>
+
+  <!-- SECTION 7: RISKER -->
+  <section class="section">
+    <div class="section-header">
+      <span class="num">Sektion 7</span>
+      <h2>Risker och vad vi inte gör</h2>
+    </div>
+
+    <p>Tre klassiska fel Yobedoo måste undvika under bevisåret 2026.</p>
+
+    <div class="risk-grid">
+      <div class="risk-card">
+        <h4>Risk 1: För många kanaler</h4>
+        <p>Frestelsen att testa TikTok, podcast och ads samtidigt. Nej. Sex aktiviteter, sex ägare. Det räcker.</p>
+      </div>
+      <div class="risk-card">
+        <h4>Risk 2: Ingen ägare per aktivitet</h4>
+        <p>Varje rad i matrisen måste ha ett namn, inte "alla". "Alla" betyder ingen.</p>
+      </div>
+      <div class="risk-card">
+        <h4>Risk 3: Inget ICP-fokus</h4>
+        <p>Säljer vi 2026 till alla branscher utan ICP-disciplin går 2027:s SEO-investering åt skogen. Vi vet inte vilka sökord vi ska äga.</p>
+      </div>
+    </div>
+
+    <div class="donts">
+      <h4>Vad vi INTE gör 2026</h4>
+      <ul>
+        <li>Inga ads (LinkedIn, Google, Meta, inget)</li>
+        <li>Ingen extern PR-byrå</li>
+        <li>Inget eget event</li>
+        <li>Ingen podcast</li>
+        <li>Ingen ny webbplattform utöver enkel one-pager</li>
+        <li>Ingen rebranding</li>
+      </ul>
+    </div>
+
+    <div class="callout"><strong>CFO-kommentar:</strong> Den enskilt största risken är att 3 av 7 grundare som behöver intäkt inom 12 månader prioriterar kortsiktiga uppdrag före marknadsbidrag (LinkedIn-poster, case-skrivande). Lösning: marknadsbidrag är villkor för Yobedoo-medlemskap, inte frivilligt.</div>
+  </section>
+
+  <!-- SECTION 8: NÄSTA STEG -->
+  <section class="section">
+    <div class="section-header">
+      <span class="num">Sektion 8</span>
+      <h2>Nästa steg, vecka 1–4</h2>
+    </div>
+
+    <p>Fem punkter, alla med ägare och deadline. Inget får lämnas öppet.</p>
+
+    <ol class="next-list">
+      <li>
+        <span class="when">Vecka 1</span>
+        <strong>Beslut om de tre ICP-segmenten</strong> i workshop 90 minuter, alla 7 grundare närvarande.
+        <span class="owner">Ägare: Marzena</span>
+      </li>
+      <li>
+        <span class="when">Vecka 1–2</span>
+        <strong>Definiera 2–3 kärnpaket</strong> med pris och leveransbeskrivning.
+        <span class="owner">Ägare: Lars och Arverud</span>
+      </li>
+      <li>
+        <span class="when">Vecka 2</span>
+        <strong>Tilldela ägare per rad</strong> i 2026-matrisen. Skriftligt åtagande.
+        <span class="owner">Ägare: VD</span>
+      </li>
+      <li>
+        <span class="when">Vecka 3</span>
+        <strong>Sätt upp nyhetsbrev-plattform</strong> och LinkedIn-content-kalender för Q1 2026.
+        <span class="owner">Ägare: Anna-Karin</span>
+      </li>
+      <li>
+        <span class="when">Vecka 4</span>
+        <strong>Boka och promota första webinar</strong>. Datum, ämne, talare.
+        <span class="owner">Ägare: Anna-Karin</span>
+      </li>
+    </ol>
+  </section>
+
+  <div class="source">
+    <strong>Underlag:</strong> Yobedoo Grundarworkshop 8 maj 2026 (Scalex Growth Partners, Magnus Burvall). Block 1 (Nuläge), Block 2 (Mål och prioriteringar), Block 3 (Organisering), Slutdokumentation. Målsiffror snittade från tre grupper i målsättningsarbete-Excel. Tidsbudgetar från grundarenkäten 7 maj 2026.
+  </div>
+
+  <footer>
+    Yobedoo Marknadsplan 2026–2028 · Förslag av Marzena Langsdale · Stöttat av MLC AI-Teamet (Marknadschef + CFO/Ekonomi)
+  </footer>
+
+</div>
+
+</body>
+</html>
