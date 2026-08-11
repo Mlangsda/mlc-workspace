@@ -54,7 +54,7 @@ async function checkThirdParty(s) {
     const description = data.status?.description || 'Okänt';
     const map = { none: 'OK', minor: 'WARN', major: 'FAIL', critical: 'FAIL' };
     return { ...s, status: map[indicator] || 'WARN', detail: description };
-  } catch (err) {
+  } catch {
     return { ...s, status: 'WARN', detail: `Status-API nås ej` };
   }
 }

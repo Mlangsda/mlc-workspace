@@ -404,7 +404,7 @@ async function loadLastBackup() {
     const color = stale ? 'var(--red)' : (diffHours > 30 ? 'var(--yellow)' : 'var(--green)');
     const icon = stale ? '⚠️ ' : '';
     el.innerHTML = icon + 'Senast backat: <span style="color:' + color + ';font-weight:700;">' + formatted + '</span> (' + ageText + ')';
-  } catch (err) {
+  } catch {
     el.textContent = 'Senaste backup-tid okänd (väntar på första körning)';
   }
 }

@@ -22,7 +22,7 @@ async function markEnvVarSensitive(projectId, envId) {
   }
 
   // Trigga redeploy (Sensitive kräver ny deploy)
-  const deployRes = await fetch(`https://api.vercel.com/v13/deployments?forceNew=1`, {
+  await fetch(`https://api.vercel.com/v13/deployments?forceNew=1`, {
     method: 'POST',
     headers: {
       Authorization: `Bearer ${vercelToken}`,
@@ -80,7 +80,7 @@ export default async function handler(req, res) {
     return res.status(401).json({ ok: false, error: 'Ogiltig eller saknar X-Fix-Token' });
   }
 
-  const { code, context, findingId } = req.body || {};
+  const { code, context } = req.body || {};
   if (!code) return res.status(400).json({ ok: false, error: 'code krävs' });
 
   try {
