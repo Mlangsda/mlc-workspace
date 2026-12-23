@@ -4,7 +4,6 @@ const MLC_PROJECTS = [
   { name: 'MLC Workspace', url: 'https://mlc-workspace.vercel.app' },
   { name: 'Lead Finder', url: 'https://lead-finder-cyan.vercel.app' },
   { name: 'Ideas Dashboard', url: 'https://ideas-dashboard-bay.vercel.app' },
-  { name: 'Inkorgsrapport', url: 'https://inkorgsrapport.vercel.app' },
   { name: 'MLC Website', url: 'https://mlc-website-xi.vercel.app' },
   { name: 'Sälj & Marknadsstrategi', url: 'https://mlc-salj-strategi.vercel.app' },
 ];
